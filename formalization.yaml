@@ -1,0 +1,101 @@
+version: "v0.4"
+project:
+  name: Prime-sum permutations of the integers from 1 to n
+  description: >-
+    A Lean proof of the finite question of Segal recorded as a variant of Erdős
+    problem 473. For each n at least two, the integers from one through n have a
+    permutation in which consecutive entries sum to a prime.
+  authors: [Vaed Prasad]
+  responsible_maintainers: [Vaed Prasad]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [05C45, 11N05]
+
+sources:
+  - title: "Finite Erdős 473 prime-sum permutations, original Lean submission"
+    authors: [Vaed Prasad]
+    type: other
+    id: https://github.com/vaedprasad/open-math-agents/blob/36f5266ded0c30e31d2c05be56cb0cde54c5c041/proofs/Erdos473.erdos_473.variants.finite.lean
+    relationship: adapts
+    note: >-
+      The same project's public one-file proof on Lean 4.33.1.
+      This repository adapts that construction and its finite certificates to
+      a separate Challenge and Solution on Lean 4.35.0.
+  - title: "Old and new problems and results in combinatorial number theory"
+    authors: [Paul Erdős, Ronald L. Graham]
+    type: book
+    location: "Monographies de L'Enseignement Mathématique 28 (1980), p. 94"
+    relationship: background
+    note: "Source for Segal's questions, as cited in the Formal Conjectures catalogue."
+  - title: "Formal Conjectures, Erdős problem 473, finite variant"
+    authors: [The Formal Conjectures Authors]
+    type: other
+    id: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/473.lean#L55
+    relationship: background
+    license: Apache-2.0
+    note: "Source of the quantified Lean statement reproduced in the Challenge."
+
+related_formalizations:
+  - id: https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6801
+    relationship: adapts
+    note: "Earlier public submission of the same mathematical proof under the account vaedprasad."
+
+status:
+  scope: >-
+    Unconditional existence of a prime-sum permutation for every finite n at least
+    two. A single one-way infinite path and a prime-sum cycle are separate problems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.2-astra]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Working with Vaed Prasad, Codex co-developed the solution and
+        co-constructed the formal proof. Codex worked out the mathematical
+        derivations, generated the finite certificates, and wrote the Lean implementation. The work used Mathlib tactics and Python for
+        exploration and certificate generation. The proof checks the certificates
+        in Lean.
+      prompting_notes: >-
+        Vaed Prasad set the all-orders objective and requested an independent
+        construction without a hint. Codex searched, formalized, packaged, and
+        tested the proof, and revised failed constructions and proof scripts.
+  notes: >-
+    Vaed Prasad is the lead author and project maintainer. He selected the finite
+    Erdős 473 problem and directed the investigation toward a proof covering
+    every n ≥ 2. Codex (OpenAI, gpt-6.2-astra) served as AI research assistant.
+    Lean’s kernel verified the theorem.
+
+fidelity:
+  divergences: >-
+    The Challenge states the finite variant with the same quantifiers and
+    predicate as the pinned Formal Conjectures declaration. Vertices of Fin n
+    are shifted by one and adjacency is checked only when k+1 is below n.
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    The earlier one-file theorem was kernel-checked using the pinned
+    LeftToSolve checker and audited for its transitive axioms. Agents compared
+    the mathematical claim with the specified finite statement. No independent
+    human mathematical review has been reported.
+
+alignment:
+  namespace: Erdos473
+  statements:
+    - source: "Segal's finite question, FormalConjectures/ErdosProblems/473.lean"
+      lean: Erdos473.erdos_473.variants.finite
+      module: Solution
+      status: proved
+      note: "The compiled declaration asserts the positive answer for all finite orders n ≥ 2."
+
+acknowledgements: >-
+  The Lean and Mathlib contributors supplied the foundational library and tactics.
+  Formal Conjectures records the problem statement. LeftToSolve provides the
+  single-file checker used for the earlier submission.
