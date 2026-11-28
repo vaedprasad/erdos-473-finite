@@ -5,6 +5,7 @@ title: "Prime-sum permutations of the integers from 1 to n"
 authors:
   - family-names: Prasad
     given-names: Vaed
+    orcid: "https://orcid.org/0009-0001-0537-6221"
 repository-code: "https://github.com/vaedprasad/erdos-473-finite"
 preferred-citation:
   type: generic
@@ -12,6 +13,7 @@ preferred-citation:
   authors:
     - family-names: Prasad
       given-names: Vaed
+      orcid: "https://orcid.org/0009-0001-0537-6221"
   publisher:
     name: Zenodo
   year: 2026
