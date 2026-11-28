@@ -8,6 +8,8 @@
 
 For each integer $n \ge 2$, the numbers $1,\ldots,n$ can be arranged so that two consecutive entries always sum to a prime. The theorem concerns a path. Its two ends may have composite sum. Segal also asked a separate question about a permutation of all the positive integers.
 
+**Cite the accompanying paper.** Vaed Prasad (2026). *Prime-sum permutations of {1, …, n}*. Zenodo. [DOI 10.5281/zenodo.24611302](https://doi.org/10.5281/zenodo.24611302)
+
 [Challenge.lean](Challenge.lean) states the finite theorem independently. [Solution.lean](Solution.lean) proves the same declaration, `Erdos473.erdos_473.variants.finite`. The entries are a permutation of `Fin n`; adding one to each entry gives the labels $1,\ldots,n$. The hypothesis $k+1<n$ selects precisely the consecutive pairs. This matches the [finite variant in Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/473.lean#L55).
 
 ## How the construction works
