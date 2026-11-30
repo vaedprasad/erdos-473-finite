@@ -1,10 +1,6 @@
 # Prime-sum permutations of the integers from 1 to n
 
-**Vaed Prasad** — Lead author and project maintainer
-
-**Codex** (OpenAI, `gpt-6.2-astra`) — AI research assistant
-
-**Contributions.** Working with Vaed Prasad, Codex **co-developed the solution** and **co-constructed the formal proof**. Vaed selected the finite Erdős 473 problem and directed the investigation toward a proof covering every $n \ge 2$. Codex worked out the mathematical derivations, generated the finite certificates, and wrote the Lean implementation. Lean’s kernel verified the theorem.
+**Vaed Prasad**
 
 For each integer $n \ge 2$, the numbers $1,\ldots,n$ can be arranged so that two consecutive entries always sum to a prime. The theorem concerns a path. Its two ends may have composite sum. Segal also asked a separate question about a permutation of all the positive integers.
 
